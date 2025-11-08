@@ -1,0 +1,6 @@
+from typing import Protocol, Optional
+from domain.models.promotion import Promotion
+
+class PromotionRepository(Protocol):
+    def get_by_code(self, code: str) -> Optional[Promotion]: ...
+    def save(self, promo: Promotion) -> None: ...
